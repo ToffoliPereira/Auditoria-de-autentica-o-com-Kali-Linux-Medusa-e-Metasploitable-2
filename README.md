@@ -64,7 +64,7 @@ ping 192.168.56.101
 
 A captura mostra respostas ICMP do endereço `192.168.56.101` e estatística final sem perda de pacotes. Isso indica que as VMs conseguiam se comunicar pela rede configurada.
 
-![Kali e Metasploitable 2 com os endereços IP e o teste de conectividade](images/01-ambiente-e-conectividade.png)
+![Kali e Metasploitable 2 com os endereços IP e o teste de conectividade](images/01-ambiente-e-conectividade.jpg)
 
 ## 4. Reconhecimento de portas e serviços com Nmap
 
@@ -93,11 +93,11 @@ nmap -n -Pn -sV -p 21,22,80,445,139 192.168.56.101
 
 A identificação das portas ajudou a selecionar os cenários de teste: FTP na porta 21, aplicação web na porta 80 e SMB nas portas 139 e 445.
 
-![Reconhecimento de serviços com Nmap](images/02-reconhecimento-nmap.png)
+![Reconhecimento de serviços com Nmap](images/02-reconhecimento-nmap.jpg)
 
 A captura seguinte mostra também uma verificação direcionada das portas relevantes e o início da conexão FTP:
 
-![Verificação direcionada e conexão com o serviço FTP](images/04-scan-direcionado-e-conexao-ftp.png)
+![Verificação direcionada e conexão com o serviço FTP](images/04-scan-direcionado-e-conexao-ftp.jpg)
 
 ## 5. Teste de autenticação no FTP com Medusa
 
@@ -133,7 +133,7 @@ echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 
 A utilização de listas curtas facilita a observação do funcionamento da ferramenta. Em uma auditoria real, qualquer lista deve ser utilizada dentro do escopo autorizado e com controle sobre o volume de tentativas.
 
-![Criação das listas users.txt e pass.txt](images/03-criacao-wordlists-ftp.png)
+![Criação das listas users.txt e pass.txt](images/03-criacao-wordlists-ftp.jpg)
 
 ### 5.2. Executar o teste com Medusa
 
@@ -151,7 +151,7 @@ Significado dos parâmetros:
 
 A saída do Medusa registrou uma combinação válida para o serviço FTP, associada ao usuário `msfadmin` e à senha `msfadmin`.
 
-![Execução do Medusa contra o serviço FTP](images/05-medusa-ftp.png)
+![Execução do Medusa contra o serviço FTP](images/05-medusa-ftp.jpg)
 
 ### 5.3. Validar o acesso encontrado
 
@@ -169,7 +169,7 @@ No prompt de autenticação, foi utilizado o usuário `msfadmin` e a senha ident
 
 Essa resposta confirma que a autenticação FTP foi aceita pelo servidor. Portanto, o teste de FTP possui evidência de sucesso tanto na saída do Medusa quanto na validação manual.
 
-![Validação manual do acesso FTP](images/06-validacao-ftp.png)
+![Validação manual do acesso FTP](images/06-validacao-ftp.jpg)
 
 ## 6. Tentativa de automação de login no DVWA (HTTP)
 
@@ -183,7 +183,7 @@ http://192.168.56.101/dvwa/login.php
 
 A captura mostra os campos de usuário e senha e o botão de login. As ferramentas de desenvolvedor do navegador também estavam abertas na aba de rede, onde aparece uma requisição `POST` para `login.php`.
 
-![Formulário de login do DVWA e painel de rede do navegador](images/07-dvwa-formulario-login.png)
+![Formulário de login do DVWA e painel de rede do navegador](images/07-dvwa-formulario-login.jpg)
 
 ### 6.2. Tentativa com Medusa
 
@@ -202,11 +202,11 @@ Embora a saída também apresente mensagens de `ACCOUNT FOUND`, os avisos de mé
 
 Assim, este cenário fica documentado como **tentativa realizada, porém inconclusiva**. Para concluir o teste corretamente, seria necessário conferir a sintaxe e os parâmetros aceitos pela versão do módulo HTTP instalado, além dos campos reais do formulário, do método HTTP, de possíveis cookies de sessão e de tokens de proteção utilizados pela aplicação.
 
-![Tentativa HTTP com Medusa e avisos retornados](images/08-tentativa-medusa-http.png)
+![Tentativa HTTP com Medusa e avisos retornados](images/08-tentativa-medusa-http.jpg)
 
 A captura abaixo mostra a interface inicial do DVWA aberta no navegador.
 
-![Página inicial do DVWA](images/10-interface-dvwa.png)
+![Página inicial do DVWA](images/10-interface-dvwa.jpg)
 
 ## 7. Enumeração e teste de autenticação SMB
 
@@ -231,7 +231,7 @@ Entre as informações apresentadas nas capturas estão:
 
 A aceitação de uma sessão sem credenciais é um achado relevante, pois pode permitir que um visitante obtenha informações sobre o serviço sem autenticação. O alcance real desse acesso deve ser avaliado separadamente, pois uma sessão nula não significa necessariamente que todos os arquivos ou compartilhamentos estejam acessíveis.
 
-![Enumeração SMB com enum4linux](images/09-enumeracao-smb-enum4linux.png)
+![Enumeração SMB com enum4linux](images/09-enumeracao-smb-enum4linux.jpg)
 
 ### 7.2. Preparar as listas para o teste SMB
 
@@ -281,7 +281,7 @@ A saída registra uma ocorrência de `ACCOUNT FOUND` com indicação de sucesso 
 
 **Observação sobre o conceito de password spraying:** o comando mostrado utiliza uma lista com vários usuários (`-U`) e um arquivo com várias senhas (`-P`). Isso testa combinações de usuários e senhas. No sentido mais estrito, *password spraying* consiste em testar uma senha comum contra vários usuários antes de passar à próxima senha, reduzindo a quantidade de tentativas concentradas em uma única conta.
 
-![Criação das listas e execução do Medusa no SMB](images/11-wordlists-e-medusa-smb.png)
+![Criação das listas e execução do Medusa no SMB](images/11-wordlists-e-medusa-smb.jpg)
 
 ### 7.4. Validar a enumeração de compartilhamentos com smbclient
 
@@ -293,7 +293,7 @@ smbclient -L //192.168.56.101 -U msfadmin
 
 O terminal solicitou a senha e apresentou uma lista de compartilhamentos, incluindo `print$`, `tmp`, `opt`, `IPC$`, `ADMIN$` e `msfadmin`. A listagem confirma que a consulta SMB conseguiu obter a relação de compartilhamentos nessa sessão.
 
-![Consulta aos compartilhamentos com smbclient](images/12-validacao-smb.png)
+![Consulta aos compartilhamentos com smbclient](images/12-validacao-smb.jpg)
 
 ## 8. Resumo dos resultados
 
@@ -356,18 +356,18 @@ A principal lição é que senhas padrão ou previsíveis, serviços desnecessar
 lab-medusa-kali-metasploitable2/
 ├── README.md
 └── images/
-    ├── 01-ambiente-e-conectividade.png
-    ├── 02-reconhecimento-nmap.png
-    ├── 03-criacao-wordlists-ftp.png
-    ├── 04-scan-direcionado-e-conexao-ftp.png
-    ├── 05-medusa-ftp.png
-    ├── 06-validacao-ftp.png
-    ├── 07-dvwa-formulario-login.png
-    ├── 08-tentativa-medusa-http.png
-    ├── 09-enumeracao-smb-enum4linux.png
-    ├── 10-interface-dvwa.png
-    ├── 11-wordlists-e-medusa-smb.png
-    └── 12-validacao-smb.png
+    ├── 01-ambiente-e-conectividade.jpg
+    ├── 02-reconhecimento-nmap.jpg
+    ├── 03-criacao-wordlists-ftp.jpg
+    ├── 04-scan-direcionado-e-conexao-ftp.jpg
+    ├── 05-medusa-ftp.jpg
+    ├── 06-validacao-ftp.jpg
+    ├── 07-dvwa-formulario-login.jpg
+    ├── 08-tentativa-medusa-http.jpg
+    ├── 09-enumeracao-smb-enum4linux.jpg
+    ├── 10-interface-dvwa.jpg
+    ├── 11-wordlists-e-medusa-smb.jpg
+    └── 12-validacao-smb.jpg
 ```
 
 ## 12. Referências
